@@ -56,12 +56,41 @@ import logging
 import argparse
 from datetime import datetime
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from genie.testbed import load
-from pyats.log.utils import banner
-from modules.utils import status_symbol
 
 logging.basicConfig(stream=sys.stdout, level=logging.INFO, format='%(message)s')
 log = logging.getLogger()
+
+
+def status_symbol(status):
+    """Return a compact console symbol for a compliance status."""
+    return {
+        'PASS': '✓',
+        'FAIL': '✗',
+        'ERROR': '✗',
+        'N/A': '—',
+        '': '',
+        None: '',
+    }.get(status, '?')
+
+
+def banner(title):
+    """Small local fallback for pyATS-style section banners."""
+    line = '*' * (len(title) + 8)
+    return f"{line}\n*** {title} ***\n{line}"
+
+
+def load_testbed(path):
+    """Load a pyATS/Genie testbed with a friendly dependency error."""
+    try:
+        from genie.testbed import load
+    except ImportError as exc:
+        raise SystemExit(
+            "Missing required dependency: genie/pyATS. Install dependencies with:\n"
+            "  python3 -m pip install -r requirements.txt\n"
+            "or install in a virtual environment before running this tool."
+        ) from exc
+    return load(path)
+
 
 FIX_CMD = 'service timestamps log datetime msec localtime show-timezone'
 
@@ -180,7 +209,7 @@ def process_device(device_name, testbed_path, dry_run, save):
     }
 
     try:
-        testbed = load(testbed_path)
+        testbed = load_testbed(testbed_path)
         device = testbed.devices[device_name]
     except Exception as e:
         result['connection_error'] = f'Testbed load failed: {e}'
@@ -406,7 +435,7 @@ def main():
     log.info(f"Mode:     {'dry-run (check only)' if args.dry_run else 'check + remediate'}")
     log.info(f"Save:     {'yes (write memory after fix)' if args.save else 'no'}\n")
 
-    testbed = load(args.testbed)
+    testbed = load_testbed(args.testbed)
     device_names = [dev.name for dev in testbed]
     log.info(f"Loaded testbed '{testbed.name}' — {len(device_names)} device(s)")
 
