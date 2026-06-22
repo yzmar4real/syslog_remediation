@@ -18,7 +18,7 @@ Usage:
     python log_timestamp_remediate.py --save                       # write memory after fix
     python log_timestamp_remediate.py --workers 10 -v
     python log_timestamp_remediate.py --from-csv files/.../log_timestamp_compliance_*.csv
-    python log_timestamp_remediate.py --devices RSRC-0101-ACC01,RSRC-0102-ACC01
+    python log_timestamp_remediate.py --devices router1,router2
 
 Changelog:
     v1.0  2026-06-22  Initial release
