@@ -1,0 +1,29 @@
+testbed:
+  name: example_syslog_timestamp_check
+
+devices:
+  router1:
+    os: iosxe
+    type: router
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.0.2.10
+        port: 22
+    credentials:
+      default:
+        username: "YOUR_USERNAME"
+        password: "YOUR_PASSWORD"
+
+  switch1:
+    os: iosxe
+    type: switch
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.0.2.11
+        port: 22
+    credentials:
+      default:
+        username: "YOUR_USERNAME"
+        password: "YOUR_PASSWORD"

@@ -1,0 +1,7 @@
+genie==24.2
+genie.libs.parser==24.2
+genie.libs.sdk==24.2
+pyats==24.2
+unicon==24.2
+unicon.plugins==24.2
+PyYAML==6.0.1
