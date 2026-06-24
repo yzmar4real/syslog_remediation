@@ -1,5 +1,7 @@
 # Syslog Remediation
 
+[![published](https://static.production.devnetcloud.com/codeexchange/assets/images/devnet-published.svg)](https://developer.cisco.com/codeexchange/github/repo/yzmar4real/syslog_remediation)
+
 Log timestamp compliance check and auto-remediation for Cisco IOS/IOS-XE devices using Cisco pyATS and Genie.
 
 This utility validates that devices are configured with the expected syslog timestamp command:
